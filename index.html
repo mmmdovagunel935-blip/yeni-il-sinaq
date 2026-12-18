@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Yeni İl Sınağı — 5 Yaşlılar</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1b4965, #0b132b);
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      padding: 22px;
+    }
+    .banners {
+      text-align: center;
+      font-size: 1.8rem;
+      letter-spacing: 6px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; text-align: center; font-size: 1.55rem; }
+    .sub { margin: 0 0 18px; text-align: center; color: #caf0f8; font-size: 0.98rem; }
+    .name-box {
+      margin-bottom: 18px;
+      background: rgba(0, 0, 0, 0.24);
+      padding: 12px 14px;
+      border-radius: 14px;
+    }
+    .name-box label { display: block; font-weight: 700; margin-bottom: 6px; }
+    .name-box input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1rem;
+    }
+    .q {
+      margin-bottom: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .q-title { font-weight: 700; margin: 0 0 10px; font-size: 1.05rem; line-height: 1.4; }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      margin: 6px 0;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+    }
+    .opt input { transform: scale(1.2); }
+    button {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 14px;
+      background: #ffd166;
+      color: #0b132b;
+      font-weight: 800;
+      font-size: 1.08rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .cert {
+      display: none;
+      margin-top: 22px;
+      padding: 24px 20px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, #fffdf7, #fff1c9);
+      color: #1d2d44;
+      border: 4px solid #d4af37;
+      text-align: center;
+    }
+    .cert .art { font-size: 2rem; letter-spacing: 6px; }
+    .cert h2 { margin: 8px 0 6px; color: #9b2226; font-size: 1.65rem; }
+    .cert .student { font-size: 1.4rem; font-weight: 800; color: #0b132b; margin: 10px 0; }
+    .cert .score { font-size: 1.15rem; font-weight: 700; margin: 8px 0 14px; }
+    .cert .teacher { margin-top: 16px; font-weight: 700; font-size: 1.05rem; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .wrap > :not(.cert) { display: none; }
+      .cert { display: block !important; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banners">🎄 🎅 ❄️ 🎁 ⭐</div>
+    <h1>2027 Yeni İl Sınağı (5 Yaşlılar)</h1>
+    <p class="sub">20 sual · Hər sual 5 bal · Cəmi 100 bal</p>
+
+    <div class="name-box">
+      <label for="studentName">Uşağın adı və soyadı:</label>
+      <input id="studentName" type="text" placeholder="Məsələn: Məmmədov Taleh" />
+    </div>
+
+    <div id="quiz"></div>
+    <button type="button" onclick="finishQuiz()">Sınağı bitir və Sertifikat al 🏅</button>
+
+    <div class="cert" id="cert">
+      <div class="art">🎄 ✨ ⛄ 🎁 🎄</div>
+      <h2>SERTİFİKAT</h2>
+      <p>2027 Yeni İl Sınağında fəal iştirak etdiyinə görə təltif olunur:</p>
+      <div class="student" id="certName">Balaca İştirakçı</div>
+      <div class="score" id="certScore">Nəticə: 0 / 100 bal</div>
+      <p id="certNote">Afərin! Yeni ilin mübarək! ❄️🎉</p>
+      <div class="teacher">Müəllim: Məmmədova Günel 👩‍🏫</div>
+      <button type="button" onclick="window.print()" style="margin-top:16px;background:#2ec4b6;color:#061826;">Sertifikatı çap et / PDF saxla</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "1. 🎄 Yeni il ağacının üzərində adətən nə parlayır?", options: ["Ulduz ⭐", "Çətir ☂️", "Ayaqqabı 👟"], answer: 0 },
+      { q: "2. ⛄ Qar adamı nədən düzəldilir?", options: ["Qardan ❄️", "Qumdan 🏖️", "Daşdan 🪨"], answer: 0 },
+      { q: "3. 🎅 Şaxta baba uşaqlara nə gətirir?", options: ["Hədiyyə 🎁", "Daş 🧱", "Kül 🌫️"], answer: 0 },
+      { q: "4. 🌈 Göy qurşağında hansı rəng var?", options: ["Qırmızı ❤️", "Qara 🖤", "Boz 🩶"], answer: 0 },
+      { q: "5. 🐱 Hansı heyvan «miyav» deyir?", options: ["İt 🐶", "Pişik 🐱", "İnək 🐄"], answer: 1 },
+      { q: "6. ❄️ Qışda havada nə yağır?", options: ["Qar ❄️", "Qarpız 🍉", "Çiçək 🌸"], answer: 0 },
+      { q: "7. 🍎 Alma hansı rəngdə ola bilər?", options: ["Qırmızı / Yaşıl 🍏", "Göy 🔵", "Qara ⚫"], answer: 0 },
+      { q: "8. ⏰ Gündüz nə görünür?", options: ["Günəş ☀️", "Bayquş 🦉", "Ulduzlu gecə 🌌"], answer: 0 },
+      { q: "9. 🐕 İt necə səs çıxarır?", options: ["Hav-hav 🐶", "Möö 🐮", "Cik-cik 🐦"], answer: 0 },
+      { q: "10. 🧤 Soyuqda əlimizə nə geyinirik?", options: ["Əlcək 🧤", "Eynək 🕶️", "Papaq-çətir 🏖️"], answer: 0 },
+      { q: "11. 🐟 Balıq harada yaşayır?", options: ["Suda 🌊", "Ağacda 🌳", "Buludda ☁️"], answer: 0 },
+      { q: "12. 🎂 Ad günündə və Yeni ildə nə kəsilir?", options: ["Tort 🎂", "Sabun 🧼", "Qələm ✏️"], answer: 0 },
+      { q: "13. 🐔 Xoruz səhər nə deyir?", options: ["Qa-qa-quu 🐓", "Vız-vız 🐝", "Mə-ə 🐑"], answer: 0 },
+      { q: "14. 🧦 Ayağa nə geyinilir?", options: ["Corab 🧦", "Şərf 🧣", "Papaq 🧢"], answer: 0 },
+      { q: "15. 🐻 Ayı hansı fəsildə yuxuya gedir?", options: ["Qışda ❄️", "Yayda ☀️", "Çimərlikdə 🏖️"], answer: 0 },
+      { q: "16. 🔔 Yeni il zəngi necə səslənir?", options: ["Din-din 🔔", "Bum-bum 🥁", "Pıçıltı 🤫"], answer: 0 },
+      { q: "17. 🥕 Dovşan nə yeməyi sevir?", options: ["Kök 🥕", "Dəmir 🔩", "Karton 📦"], answer: 0 },
+      { q: "18. 🎈 Bayramda nə uçur?", options: ["Şar 🎈", "Kərpic 🧱", "Qazan 🍲"], answer: 0 },
+      { q: "19. 🦉 Gecə oyaq qalan quş hansıdır?", options: ["Bayquş 🦉", "Toyuq 🐔", "Ördək 🦆"], answer: 0 },
+      { q: "20. 🎉 2027-ci il gələndə nə deyirik?", options: ["Yeni iliniz mübarək! 🥂", "Gecəniz xeyrə 😴", "Sağ olun 👋"], answer: 0 }
+    ];
+
+    const quizEl = document.getElementById("quiz");
+    questions.forEach((item, i) => {
+      const div = document.createElement("div");
+      div.className = "q";
+      div.innerHTML =
+        `<div class="q-title">${item.q} <span style="opacity:.75;font-size:.9rem;">(5 bal)</span></div>` +
+        item.options.map((opt, j) =>
+          `<label class="opt"><input type="radio" name="q${i}" value="${j}" /><span>${opt}</span></label>`
+        ).join("");
+      quizEl.appendChild(div);
+    });
+
+    function finishQuiz() {
+      let correct = 0;
+      questions.forEach((item, i) => {
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        if (chosen && Number(chosen.value) === item.answer) correct++;
+      });
+      const points = correct * 5;
+      const nameVal = document.getElementById("studentName").value.trim() || "Balaca İştirakçı";
+
+      document.getElementById("certName").textContent = nameVal;
+      document.getElementById("certScore").textContent = `Nəticə: ${points} / 100 bal (${correct} / 20 doğru)`;
+      document.getElementById("certNote").textContent =
+        points >= 80
+          ? "Əla nəticə! Əsl Yeni il qəhrəmanısan! 🌟🎄"
+          : points >= 50
+            ? "Çox yaxşı! Davam et, gələn dəfə daha çox bal yığacaqsan! ❄️🎁"
+            : "Təbrik edirik! Sınaqda iştirak etdiyin üçün sənə sertifikat verildi! ⛄🎉";
+
+      const cert = document.getElementById("cert");
+      cert.style.display = "block";
+      cert.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
