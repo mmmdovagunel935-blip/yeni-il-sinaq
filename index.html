@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeni il sınağı</title>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 680px; margin: 30px auto; padding: 16px;">
+  <h1>Yeni il sınağı</h1>
+  <p>1. 12 + 8 neçədir?</p>
+  <label><input type="radio" name="q1" value="18"> 18</label><br>
+  <label><input type="radio" name="q1" value="20"> 20</label><br>
+  <label><input type="radio" name="q1" value="22"> 22</label><br><br>
+  <button onclick="yoxla()">Yoxla</button>
+  <p id="cavab"></p>
+  <script>
+    function yoxla() {
+      const secilen = document.querySelector('input[name="q1"]:checked');
+      const cavab = document.getElementById('cavab');
+      if (!secilen) { cavab.textContent = 'Cavab seçin.'; return; }
+      cavab.textContent = secilen.value === '20' ? 'Düzdür!' : 'Səhvdir, düz cavab 20-dir.';
+    }
+  </script>
+</body>
+</html>
